@@ -35,7 +35,7 @@ class IPApi extends AbstractService
                 'User-Agent' => 'Laravel-GeoIP',
             ],
             'query' => [
-                'fields' => 49663,
+                'fields' => 'status,message,continentCode,country,countryCode,region,regionName,city,zip,lat,lon,timezone',
                 'lang' => $this->config('lang', ['en']),
             ],
         ];
@@ -49,9 +49,9 @@ class IPApi extends AbstractService
         $this->client = new HttpClient($base);
 
         // Set continents
-        if (file_exists($this->config('continent_path'))) {
-            $this->continents = json_decode(file_get_contents($this->config('continent_path')), true);
-        }
+//        if (file_exists($this->config('continent_path'))) {
+//            $this->continents = json_decode(file_get_contents($this->config('continent_path')), true);
+//        }
     }
 
     /**
@@ -86,7 +86,7 @@ class IPApi extends AbstractService
             'lat' => $json->lat,
             'lon' => $json->lon,
             'timezone' => $json->timezone,
-            'continent' => $this->getContinent($json->countryCode),
+            'continent' => $json->continentCode,
         ]);
     }
 
