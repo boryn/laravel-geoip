@@ -142,8 +142,6 @@ class HttpClient
         $header = substr($response, 0, $header_size);
         $body = substr($response, $header_size);
 
-        curl_close($curl);
-
         return [$body, $this->parseHeaders($header)];
     }
 
